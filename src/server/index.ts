@@ -92,7 +92,7 @@ router.post<{ postId: string }, DecrementResponse | { status: string; message: s
 );
 
 // --- Gemini AI Proximity Endpoint ---
-const GEMINI_API_KEY = 'AIzaSyD-DJ1K1_TZ_gszSFGH9ZOz88gQOrxUxQk';
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
 
 type TemperatureLevel = 'correct' | 'hot' | 'warm' | 'cold' | 'freezing';

@@ -76,15 +76,24 @@ cd emoji-quest
 npm install
 ```
 
-3. Configure environment (if needed):
+3. Configure environment variables:
 ```bash
-cp .env.template .env
+cp .env.example .env
 ```
+
+Edit `.env` and add your Gemini API key:
+```
+GEMINI_API_KEY=your_actual_api_key_here
+```
+
+Get your Gemini API key from: https://aistudio.google.com/app/apikey
 
 4. Log in to Devvit:
 ```bash
 npm run login
 ```
+
+**IMPORTANT**: Never commit your `.env` file or expose your API keys in source code.
 
 ## Development
 
@@ -228,10 +237,20 @@ Manages background music and sound effects with user preferences persisted to lo
 
 ## Security
 
-- API keys stored server-side only
-- User authentication via Reddit's platform
-- Per-user state isolation
-- Input sanitization and validation
+- **API Keys**: All API keys are stored in environment variables (`.env` file) and never committed to version control
+- **Server-side Secrets**: The Gemini API key is only accessible on the server (runs on Reddit's infrastructure)
+- **User Authentication**: User identification via Reddit's authentication system
+- **Per-user State Isolation**: Each user's game progress is stored with user-scoped localStorage keys
+- **Input Validation**: All user inputs are sanitized and validated before processing
+
+### Environment Variables
+
+The following environment variables are required:
+
+- `GEMINI_API_KEY`: Your Google Gemini API key for AI-powered guess validation
+- `DEVVIT_SUBREDDIT`: Target subreddit for development (optional)
+
+See `.env.example` for the complete list of configuration options.
 
 ## Browser Support
 
