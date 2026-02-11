@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Secular+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="splash/splash.css" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Emoji Saloon Quest - Wild West Puzzle Adventure</title>
+  </head>
+  <body>
+    <div class="scene">
+      <!-- Stars -->
+      <div class="stars" aria-hidden="true">
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+        <span class="star"></span>
+      </div>
+
+      <!-- Dust particles overlay -->
+      <div class="dust" aria-hidden="true"></div>
+
+      <!-- Ground/horizon -->
+      <div class="ground" aria-hidden="true"></div>
+
+      <!-- Cacti -->
+      <div class="cactus cactus-left" aria-hidden="true"></div>
+      <div class="cactus cactus-right" aria-hidden="true"></div>
+
+      <!-- Main content -->
+      <main class="content">
+        <!-- Swinging sign -->
+        <div class="sign-container">
+          <div class="sign-ropes" aria-hidden="true">
+            <span class="rope"></span>
+            <span class="rope"></span>
+          </div>
+          <div class="sign-board">
+            <span class="nail nail-tl" aria-hidden="true"></span>
+            <span class="nail nail-tr" aria-hidden="true"></span>
+            <span class="nail nail-bl" aria-hidden="true"></span>
+            <span class="nail nail-br" aria-hidden="true"></span>
+            <div class="sign-bracket sign-bracket-tl" aria-hidden="true"></div>
+            <div class="sign-bracket sign-bracket-tr" aria-hidden="true"></div>
+            <div class="sign-bracket sign-bracket-bl" aria-hidden="true"></div>
+            <div class="sign-bracket sign-bracket-br" aria-hidden="true"></div>
+            <h1 class="sign-title">EMOJI QUEST</h1>
+            <div class="sign-subtitle">
+              <span class="leather-tag">Daily Frontier Puzzle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Greeting -->
+        <p class="greeting" id="greeting"></p>
+
+        <!-- Description -->
+        <p class="description">Test your emoji knowledge in this Wild West puzzle adventure</p>
+
+        <!-- Enter button -->
+        <button class="saloon-button" id="start-button">
+          <span class="button-text">Enter Saloon</span>
+        </button>
+      </main>
+
+      <!-- Tumbleweed -->
+      <div class="tumbleweed" aria-hidden="true"></div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-link" tabindex="0" id="docs-link">Docs</div>
+        <span class="footer-divider">&bull;</span>
+        <div class="footer-link" tabindex="0" id="playtest-link">r/Devvit</div>
+        <span class="footer-divider">&bull;</span>
+        <div class="footer-link" tabindex="0" id="discord-link">Discord</div>
+      </footer>
+    </div>
+    <script type="module" src="splash/splash.ts" defer></script>
+  </body>
+</html>

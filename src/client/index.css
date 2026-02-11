@@ -1,0 +1,422 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Secular+One&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wild West Wooden Theme - Emoji Quest Design System */
+
+@layer base {
+  :root {
+    /* Wood Tones (Primary) */
+    --wood-light: 33 52% 69%;
+    --wood-medium: 25 59% 31%;
+    --wood-dark: 25 50% 26%;
+    --wood-aged: 20 25% 55%;
+    
+    /* Desert Environment */
+    --sand: 28 52% 81%;
+    --red-rock: 0 47% 58%;
+    --sage: 94 16% 61%;
+    --sky: 197 71% 73%;
+    
+    /* Sunset Accents */
+    --sunset-orange: 24 100% 63%;
+    --dusty-rose: 9 45% 60%;
+    --golden: 29 87% 61%;
+    --twilight: 277 23% 40%;
+    
+    /* Metal & Leather */
+    --brass: 51 42% 49%;
+    --iron: 0 0% 24%;
+    --rust: 19 58% 41%;
+    --leather: 25 59% 31%;
+    --rope: 33 52% 69%;
+    
+    /* Functional */
+    --success: 79 42% 35%;
+    --error: 0 47% 58%;
+    --warning: 43 74% 49%;
+    --disabled: 0 0% 66%;
+    
+    /* Base semantic tokens mapped to western theme */
+    --background: 28 52% 81%;
+    --foreground: 25 50% 16%;
+
+    --card: 33 52% 69%;
+    --card-foreground: 25 50% 16%;
+
+    --popover: 33 45% 62%;
+    --popover-foreground: 25 50% 16%;
+
+    --primary: 25 59% 31%;
+    --primary-foreground: 33 52% 90%;
+
+    --secondary: 33 52% 69%;
+    --secondary-foreground: 25 50% 16%;
+
+    --muted: 20 25% 55%;
+    --muted-foreground: 25 30% 35%;
+
+    --accent: 24 100% 63%;
+    --accent-foreground: 25 50% 12%;
+
+    --destructive: 0 47% 58%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 50% 26%;
+    --input: 33 45% 62%;
+    --ring: 51 42% 49%;
+
+    --radius: 0.25rem;
+
+    /* Shadows for depth */
+    --shadow-wood: 0 4px 12px hsl(25 50% 16% / 0.4);
+    --shadow-carved: inset 0 2px 4px hsl(25 50% 16% / 0.3);
+    --shadow-lifted: 0 8px 24px hsl(25 50% 16% / 0.5);
+    
+    /* Sidebar */
+    --sidebar-background: 25 59% 28%;
+    --sidebar-foreground: 33 52% 85%;
+    --sidebar-primary: 24 100% 63%;
+    --sidebar-primary-foreground: 25 50% 12%;
+    --sidebar-accent: 33 45% 55%;
+    --sidebar-accent-foreground: 25 50% 16%;
+    --sidebar-border: 25 50% 22%;
+    --sidebar-ring: 51 42% 49%;
+  }
+
+  .dark {
+    --background: 25 50% 12%;
+    --foreground: 33 52% 85%;
+
+    --card: 25 50% 18%;
+    --card-foreground: 33 52% 85%;
+
+    --popover: 25 50% 16%;
+    --popover-foreground: 33 52% 85%;
+
+    --primary: 33 52% 69%;
+    --primary-foreground: 25 50% 12%;
+
+    --secondary: 25 50% 22%;
+    --secondary-foreground: 33 52% 85%;
+
+    --muted: 25 30% 25%;
+    --muted-foreground: 33 30% 65%;
+
+    --accent: 24 100% 55%;
+    --accent-foreground: 25 50% 12%;
+
+    --border: 25 30% 30%;
+    --input: 25 40% 25%;
+    --ring: 51 42% 49%;
+    
+    --sidebar-background: 25 50% 10%;
+    --sidebar-foreground: 33 52% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-secular;
+  }
+}
+
+@layer components {
+  /* Wooden panel base */
+  .wood-panel {
+    @apply relative bg-card rounded-sm;
+    background-image: var(--wood-texture-url);
+    background-size: cover;
+    box-shadow: 
+      inset 0 1px 0 hsl(var(--wood-light) / 0.5),
+      inset 0 -1px 0 hsl(var(--wood-dark) / 0.5),
+      0 4px 12px hsl(var(--wood-dark) / 0.4);
+  }
+  
+  /* Branded text effect - burned into wood */
+  .branded-text {
+    @apply font-rye tracking-wide;
+    text-shadow: 
+      0 1px 0 hsl(var(--wood-dark) / 0.8),
+      0 -1px 0 hsl(var(--wood-light) / 0.3);
+    color: hsl(var(--wood-dark));
+  }
+  
+  /* Carved text effect - recessed into wood */
+  .carved-text {
+    @apply font-rye;
+    text-shadow: 
+      0 1px 1px hsl(var(--wood-light) / 0.6),
+      0 -1px 0 hsl(var(--wood-dark) / 0.4);
+    color: hsl(var(--wood-dark) / 0.85);
+  }
+  
+  /* Rope border effect */
+  .rope-border {
+    @apply relative;
+    border: 4px solid hsl(var(--rope));
+    border-radius: 4px;
+    box-shadow: 
+      inset 0 0 0 2px hsl(var(--wood-dark) / 0.3),
+      0 0 0 1px hsl(var(--rope) / 0.5);
+  }
+  
+  /* Metal accent */
+  .metal-accent {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brass)) 0%,
+      hsl(var(--iron)) 50%,
+      hsl(var(--brass)) 100%
+    );
+  }
+  
+  /* Leather tag */
+  .leather-tag {
+    @apply px-3 py-1 rounded-sm;
+    background: linear-gradient(
+      180deg,
+      hsl(var(--leather)) 0%,
+      hsl(var(--wood-dark)) 100%
+    );
+    box-shadow: 
+      inset 0 1px 0 hsl(var(--leather) / 0.5),
+      0 2px 4px hsl(var(--wood-dark) / 0.5);
+  }
+  
+  /* Swinging animation for signs */
+  .swing {
+    animation: swing 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  
+  /* Dust particle effect */
+  .dust-particles::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background-image: radial-gradient(
+      circle at center,
+      hsl(var(--sand) / 0.3) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+    animation: dust-float 8s ease-in-out infinite;
+  }
+  
+  /* Nail head decoration */
+  .nail-head {
+    @apply w-2 h-2 rounded-full absolute;
+    background: radial-gradient(
+      circle at 30% 30%,
+      hsl(var(--iron) / 0.6) 0%,
+      hsl(var(--iron)) 60%,
+      hsl(var(--wood-dark)) 100%
+    );
+    box-shadow: 0 1px 2px hsl(var(--wood-dark) / 0.5);
+  }
+  
+  /* Emoji tile */
+  .emoji-tile {
+    @apply flex items-center justify-center text-4xl rounded-sm;
+    background: linear-gradient(
+      180deg,
+      hsl(var(--wood-light)) 0%,
+      hsl(var(--wood-medium) / 0.9) 100%
+    );
+    box-shadow: 
+      inset 0 2px 0 hsl(var(--sand) / 0.4),
+      inset 0 -2px 0 hsl(var(--wood-dark) / 0.3),
+      0 4px 8px hsl(var(--wood-dark) / 0.4);
+  }
+}
+
+@layer utilities {
+  .font-rye {
+    font-family: 'Rye', cursive;
+  }
+  
+  .font-secular {
+    font-family: 'Secular One', sans-serif;
+  }
+  
+  /* Wood grain overlay */
+  .wood-grain {
+    position: relative;
+  }
+  
+  .wood-grain::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none opacity-20;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      hsl(var(--wood-dark) / 0.1) 1px,
+      transparent 2px,
+      transparent 8px
+    );
+  }
+}
+
+@keyframes swing {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes dust-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-10px) translateX(5px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes tumbleweed {
+  0% {
+    transform: translateX(-100px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px)) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lantern-flicker {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.1);
+  }
+  75% {
+    opacity: 0.95;
+    filter: brightness(0.95);
+  }
+}
+
+@keyframes wood-press {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px hsl(var(--wood-dark) / 0.4);
+  }
+  50% {
+    transform: translateY(2px);
+    box-shadow: 0 2px 6px hsl(var(--wood-dark) / 0.3);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px hsl(var(--wood-dark) / 0.4);
+  }
+}
+
+.animate-tumbleweed {
+  animation: tumbleweed 15s linear;
+}
+
+.animate-lantern {
+  animation: lantern-flicker 2s ease-in-out infinite;
+}
+
+.animate-wood-press {
+  animation: wood-press 0.15s ease-out;
+}
+
+/* Star twinkle animation */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Shooting star animations */
+@keyframes shooting-star-1 {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    transform: translateX(200px) translateY(80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(200px) translateY(80px);
+    opacity: 0;
+  }
+}
+
+@keyframes shooting-star-2 {
+  0%, 30% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(180px) translateY(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180px) translateY(100px);
+    opacity: 0;
+  }
+}
+
+@keyframes shooting-star-3 {
+  0%, 55% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(150px) translateY(70px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(150px) translateY(70px);
+    opacity: 0;
+  }
+}
+
+.animate-shooting-star-1 {
+  animation: shooting-star-1 8s ease-out infinite;
+}
+
+.animate-shooting-star-2 {
+  animation: shooting-star-2 12s ease-out infinite;
+}
+
+.animate-shooting-star-3 {
+  animation: shooting-star-3 15s ease-out infinite;
+}

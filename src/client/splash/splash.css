@@ -1,0 +1,578 @@
+/* ============================================
+   Emoji Saloon Quest - Wild West Splash Page
+   ============================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Secular One', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Scene (Full Viewport Desert Sunset) --- */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    hsl(25, 30%, 18%) 0%,
+    hsl(24, 60%, 35%) 15%,
+    hsl(24, 100%, 50%) 30%,
+    hsl(29, 87%, 61%) 42%,
+    hsl(28, 52%, 65%) 55%,
+    hsl(25, 40%, 30%) 70%,
+    hsl(25, 50%, 22%) 85%,
+    hsl(25, 50%, 16%) 100%
+  );
+}
+
+/* --- Stars --- */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fffacd;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star:nth-child(1) { left: 10%; top: 8%;  animation-delay: 0s; }
+.star:nth-child(2) { left: 25%; top: 5%;  animation-delay: 0.8s; width: 2px; height: 2px; }
+.star:nth-child(3) { left: 55%; top: 12%; animation-delay: 1.6s; }
+.star:nth-child(4) { left: 70%; top: 4%;  animation-delay: 0.4s; width: 2px; height: 2px; }
+.star:nth-child(5) { left: 85%; top: 10%; animation-delay: 2.0s; }
+.star:nth-child(6) { left: 42%; top: 7%;  animation-delay: 1.2s; width: 4px; height: 4px;
+                     box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.5); }
+
+/* --- Dust Overlay --- */
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+  background-image: radial-gradient(
+    circle at center,
+    hsla(28, 52%, 81%, 0.4) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  animation: dust-float 8s ease-in-out infinite;
+}
+
+/* --- Ground / Horizon --- */
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    hsla(25, 50%, 20%, 0.4) 30%,
+    hsla(25, 50%, 16%, 0.7) 100%
+  );
+}
+
+.ground::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(29, 87%, 61%, 0.3) 30%,
+    hsla(29, 87%, 61%, 0.5) 50%,
+    hsla(29, 87%, 61%, 0.3) 70%,
+    transparent 100%
+  );
+}
+
+/* --- Cacti --- */
+.cactus {
+  position: absolute;
+  bottom: 12%;
+  z-index: 2;
+}
+
+.cactus::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(
+    90deg,
+    hsl(94, 20%, 28%) 0%,
+    hsl(94, 22%, 35%) 40%,
+    hsl(94, 16%, 25%) 100%
+  );
+}
+
+.cactus::after {
+  content: '';
+  position: absolute;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    hsl(94, 20%, 30%) 0%,
+    hsl(94, 22%, 38%) 50%,
+    hsl(94, 16%, 27%) 100%
+  );
+}
+
+.cactus-left {
+  left: 8%;
+}
+.cactus-left::before {
+  width: 14px;
+  height: 60px;
+  left: 0;
+}
+.cactus-left::after {
+  width: 20px;
+  height: 8px;
+  bottom: 35px;
+  left: 10px;
+  border-radius: 0 6px 6px 0;
+}
+
+.cactus-right {
+  right: 12%;
+}
+.cactus-right::before {
+  width: 18px;
+  height: 80px;
+  left: 0;
+}
+.cactus-right::after {
+  width: 26px;
+  height: 10px;
+  bottom: 50px;
+  right: 14px;
+  border-radius: 6px 0 0 6px;
+}
+
+/* --- Main Content --- */
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* --- Swinging Sign --- */
+.sign-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: sign-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.sign-ropes {
+  display: flex;
+  justify-content: center;
+  gap: 200px;
+  height: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.rope {
+  display: block;
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    hsl(33, 52%, 69%) 0%,
+    hsl(20, 25%, 55%) 50%,
+    hsl(33, 52%, 69%) 100%
+  );
+  box-shadow: 1px 0 2px hsla(25, 50%, 16%, 0.3);
+}
+
+.sign-board {
+  position: relative;
+  padding: 24px 40px;
+  border: 4px solid hsl(25, 50%, 26%);
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      180deg,
+      hsla(0, 0%, 100%, 0.06) 0%,
+      hsla(0, 0%, 0%, 0.12) 100%
+    ),
+    linear-gradient(
+      135deg,
+      hsl(25, 45%, 22%) 0%,
+      hsl(25, 50%, 28%) 50%,
+      hsl(25, 40%, 20%) 100%
+    );
+  box-shadow:
+    0 8px 24px hsla(25, 50%, 16%, 0.5),
+    inset 0 1px 0 hsla(33, 52%, 69%, 0.15),
+    inset 0 -1px 0 hsla(25, 50%, 16%, 0.3);
+  animation: swing 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Wood grain overlay */
+.sign-board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    hsla(25, 50%, 16%, 0.15) 1px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+/* --- Corner Brackets --- */
+.sign-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+}
+
+.sign-bracket-tl { top: 0; left: 0;     border-left: 2px solid hsl(51, 42%, 49%); border-top: 2px solid hsl(51, 42%, 49%); }
+.sign-bracket-tr { top: 0; right: 0;    border-right: 2px solid hsl(51, 42%, 49%); border-top: 2px solid hsl(51, 42%, 49%); }
+.sign-bracket-bl { bottom: 0; left: 0;  border-left: 2px solid hsl(51, 42%, 49%); border-bottom: 2px solid hsl(51, 42%, 49%); }
+.sign-bracket-br { bottom: 0; right: 0; border-right: 2px solid hsl(51, 42%, 49%); border-bottom: 2px solid hsl(51, 42%, 49%); }
+
+/* --- Nail Heads --- */
+.nail {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  z-index: 2;
+  background: radial-gradient(
+    circle at 30% 30%,
+    hsla(0, 0%, 40%, 0.8) 0%,
+    hsl(0, 0%, 24%) 60%,
+    hsl(25, 50%, 26%) 100%
+  );
+  box-shadow: 0 1px 2px hsla(25, 50%, 16%, 0.5);
+}
+
+.nail-tl { top: 8px;    left: 8px; }
+.nail-tr { top: 8px;    right: 8px; }
+.nail-bl { bottom: 8px; left: 8px; }
+.nail-br { bottom: 8px; right: 8px; }
+
+/* --- Sign Title --- */
+.sign-title {
+  font-family: 'Rye', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: hsl(29, 87%, 61%);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-shadow:
+    0 2px 4px hsla(25, 50%, 16%, 0.6),
+    0 0 20px hsla(29, 87%, 61%, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Subtitle Leather Tag --- */
+.sign-subtitle {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.leather-tag {
+  font-family: 'Secular One', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: hsl(33, 52%, 90%);
+  padding: 4px 14px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    hsl(25, 59%, 31%) 0%,
+    hsl(25, 50%, 26%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 hsla(33, 52%, 69%, 0.2),
+    0 2px 4px hsla(25, 50%, 16%, 0.5);
+}
+
+/* --- Greeting --- */
+.greeting {
+  font-family: 'Rye', cursive;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: hsl(28, 52%, 81%);
+  text-shadow: 0 2px 4px hsla(25, 50%, 16%, 0.5);
+  text-align: center;
+  animation: fade-up 0.6s ease-out 0.6s both;
+}
+
+/* --- Description --- */
+.description {
+  font-family: 'Secular One', sans-serif;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: hsla(28, 52%, 81%, 0.7);
+  text-align: center;
+  max-width: 300px;
+  line-height: 1.5;
+  animation: fade-up 0.6s ease-out 0.8s both;
+}
+
+/* --- Saloon Button --- */
+.saloon-button {
+  position: relative;
+  font-family: 'Rye', cursive;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: hsl(33, 52%, 90%);
+  padding: 14px 36px;
+  border: 3px solid hsl(25, 50%, 26%);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: fade-up 0.6s ease-out 1.0s both;
+  background:
+    linear-gradient(
+      180deg,
+      hsla(0, 0%, 100%, 0.08) 0%,
+      hsla(0, 0%, 0%, 0.08) 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      hsla(25, 50%, 16%, 0.04) 1px,
+      transparent 2px,
+      transparent 6px,
+      hsla(25, 50%, 16%, 0.03) 7px,
+      transparent 8px,
+      transparent 14px
+    ),
+    linear-gradient(
+      135deg,
+      hsl(24, 85%, 45%) 0%,
+      hsl(24, 100%, 50%) 50%,
+      hsl(24, 85%, 42%) 100%
+    );
+  box-shadow:
+    0 4px 12px hsla(25, 50%, 16%, 0.4),
+    inset 0 1px 0 hsla(33, 52%, 69%, 0.2),
+    inset 0 -1px 0 hsla(25, 50%, 16%, 0.2);
+  text-shadow:
+    0 1px 0 hsla(25, 50%, 16%, 0.6),
+    0 -1px 0 hsla(33, 52%, 69%, 0.2);
+}
+
+.saloon-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px hsla(25, 50%, 16%, 0.5),
+    inset 0 1px 0 hsla(33, 52%, 69%, 0.3),
+    inset 0 -1px 0 hsla(25, 50%, 16%, 0.2);
+  filter: brightness(1.1);
+}
+
+.saloon-button:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 6px hsla(25, 50%, 16%, 0.3),
+    inset 0 2px 4px hsla(25, 50%, 16%, 0.3);
+}
+
+/* Button nail heads */
+.saloon-button::before,
+.saloon-button::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    hsla(0, 0%, 40%, 0.6) 0%,
+    hsl(0, 0%, 24%) 60%,
+    hsl(25, 50%, 26%) 100%
+  );
+  box-shadow: 0 1px 1px hsla(25, 50%, 16%, 0.4);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.saloon-button::before { left: 10px; }
+.saloon-button::after  { right: 10px; }
+
+.button-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Tumbleweed --- */
+.tumbleweed {
+  position: fixed;
+  bottom: 15%;
+  left: -80px;
+  z-index: 5;
+  pointer-events: none;
+  animation: tumble-roll 12s linear 3s infinite;
+  opacity: 0;
+}
+
+.tumbleweed::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    hsl(33, 30%, 55%) 0%,
+    hsl(25, 30%, 40%) 40%,
+    hsl(25, 25%, 30%) 70%,
+    hsl(20, 20%, 22%) 100%
+  );
+  box-shadow:
+    inset -4px -4px 8px rgba(0, 0, 0, 0.4),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.tumbleweed::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg 10deg,
+      hsla(25, 30%, 45%, 0.5) 10deg 12deg,
+      transparent 12deg 25deg
+    );
+  filter: blur(0.5px);
+}
+
+/* --- Footer --- */
+.footer {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 20;
+  animation: fade-up 0.6s ease-out 1.2s both;
+}
+
+.footer-link {
+  font-family: 'Secular One', sans-serif;
+  font-size: 0.75rem;
+  color: hsla(28, 52%, 81%, 0.5);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: hsl(29, 87%, 61%);
+  text-shadow: 0 0 8px hsla(29, 87%, 61%, 0.3);
+}
+
+.footer-divider {
+  color: hsla(28, 52%, 81%, 0.25);
+  font-size: 0.6rem;
+}
+
+/* ============================================
+   Keyframe Animations
+   ============================================ */
+
+@keyframes sign-drop {
+  0%   { opacity: 0; transform: translateY(-60px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%      { opacity: 1;   transform: scale(1.2); }
+}
+
+@keyframes dust-float {
+  0%, 100% { transform: translateY(0) translateX(0);    opacity: 0.25; }
+  50%      { transform: translateY(-12px) translateX(6px); opacity: 0.45; }
+}
+
+@keyframes fade-up {
+  0%   { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tumble-roll {
+  0%   { transform: translateX(0) rotate(0deg);                    opacity: 0; }
+  5%   { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateX(calc(100vw + 160px)) rotate(720deg); opacity: 0; }
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+
+@media (max-height: 500px) {
+  .sign-ropes { height: 16px; gap: 120px; }
+  .sign-board { padding: 16px 24px; }
+  .sign-title { font-size: 1.5rem; }
+  .content { gap: 12px; }
+  .cactus { display: none; }
+}
+
+@media (max-width: 360px) {
+  .sign-ropes { gap: 120px; }
+  .sign-board { padding: 16px 20px; }
+  .saloon-button { padding: 12px 24px; font-size: 1rem; }
+}
